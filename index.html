@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eshkarn Singh — Portfolio</title>
+    <meta name="description" content="Eshkarn Singh | Full-Stack / Front-End Developer" />
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React 18 UMD & ReactDOM (load before Babel script) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel Standalone so JSX in script.js compiles in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      html, body { height: 100%; }
+      .container-narrow { max-width: 1024px; }
+    </style>
+  </head>
+  <body class="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <header class="sticky top-0 z-50 backdrop-blur border-b border-gray-200/60 dark:border-gray-800/60 bg-white/70 dark:bg-gray-950/50">
+      <nav class="mx-auto container-narrow px-4 py-3 flex items-center justify-between">
+        <a href="#top" class="font-semibold tracking-wide">Eshkarn Singh</a>
+        <div class="flex items-center gap-3">
+          <a class="underline underline-offset-4 hover:no-underline" href="#projects">Projects</a>
+          <a class="underline underline-offset-4 hover:no-underline" href="#experience">Experience</a>
+          <a class="underline underline-offset-4 hover:no-underline" href="#contact">Contact</a>
+          <button id="themeBtn" class="px-3 py-1.5 rounded-md border border-gray-300/60 dark:border-gray-700/60 text-sm">Toggle Theme</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="root" class="mx-auto container-narrow px-4 pt-10 pb-20"></main>
+
+    <!-- Load our JSX app AFTER Babel, mark it as text/babel so it gets compiled on the fly -->
+    <script type="text/babel" data-presets="env,react" src="./script.js"></script>
+
+    <script>
+      // A tiny theme toggle (persists in localStorage)
+      (function() {
+        const btn = document.getElementById('themeBtn');
+        const root = document.documentElement;
+        const key = 'theme';
+        function setTheme(t) {
+          if (t === 'dark') root.classList.add('dark'); else root.classList.remove('dark');
+          localStorage.setItem(key, t);
+        }
+        const saved = localStorage.getItem(key) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        setTheme(saved);
+        btn.addEventListener('click', () => setTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+      })();
+    </script>
+  </body>
+</html>
